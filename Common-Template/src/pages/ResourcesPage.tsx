@@ -754,7 +754,7 @@ export function ResourcesPage() {
                               </button>
                             </>
                           )}
-                          {!isManager && isMine && (
+                          {isMine && (
                             <button
                               type="button"
                               onClick={() => void handleReview(request, 'Cancelled')}

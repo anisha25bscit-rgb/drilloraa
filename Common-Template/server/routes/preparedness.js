@@ -102,6 +102,9 @@ router.post(
   asyncHandler(async (req, res) => {
     const drill = await Drill.findById(req.params.id);
     if (!drill) throw new HttpError(404, 'Drill not found.');
+    if (new Date(drill.date).getTime() <= Date.now()) {
+      throw new HttpError(400, 'This drill has already taken place.');
+    }
 
     const index = drill.attendees.findIndex((id) => id.toString() === req.user._id.toString());
     let joined;

@@ -80,11 +80,21 @@ router.get(
         percent: Math.round((shelter.occupancy / shelter.capacity) * 100),
       }));
 
+    const teamsById = new Map(teams.map((team) => [team._id.toString(), team]));
     const recentIncidents = unresolved.slice(0, 4).map((incident) => {
       const json = incident.toJSON();
       return {
         ...json,
-        assignedTeams: incident.assignedTeams.map((team) => team.toString()),
+        assignedTeams: incident.assignedTeams
+          .map((teamId) => teamsById.get(teamId.toString()))
+          .filter(Boolean)
+          .map((team) => ({
+            id: team._id.toString(),
+            name: team.name,
+            type: team.type,
+            status: team.status,
+            leader: team.leader,
+          })),
       };
     });
 

@@ -77,11 +77,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     setShowPassword(false);
   }, [mode]);
 
-  useEffect(() => {
-    if (!notice && !error) return;
-    // Keep messages from lingering when the user edits the form.
-  }, [notice, error]);
-
   const clearMessages = () => {
     setError(null);
     setNotice(null);
@@ -547,7 +542,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[13px] font-extrabold text-navy-900">Admin demo</span>
-                        <span className="block truncate text-[11px] font-medium text-slate-500">Full control room access</span>
+                        <span className="block text-[11px] font-medium leading-snug text-slate-500">Full control room access</span>
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-ocean-600" />
                     </button>
@@ -562,7 +557,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[13px] font-extrabold text-navy-900">Citizen demo</span>
-                        <span className="block truncate text-[11px] font-medium text-slate-500">Alerts, shelters & requests</span>
+                        <span className="block text-[11px] font-medium leading-snug text-slate-500">Alerts, shelters & requests</span>
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-aqua-600" />
                     </button>

@@ -22,6 +22,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function createApp() {
   const app = express();
+  const configuredOrigins = (process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
   app.disable('x-powered-by');
   app.use(
@@ -31,7 +35,19 @@ export function createApp() {
     })
   );
   app.use(compression());
-  app.use(cors({ origin: true }));
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || configuredOrigins.includes(origin)) return callback(null, true);
+        try {
+          const { hostname } = new URL(origin);
+          return callback(null, hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]');
+        } catch {
+          return callback(null, false);
+        }
+      },
+    })
+  );
   app.use(express.json({ limit: '1mb' }));
 
   const authLimiter = rateLimit({

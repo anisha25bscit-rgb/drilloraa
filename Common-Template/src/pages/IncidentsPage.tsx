@@ -78,7 +78,8 @@ export function IncidentsPage() {
   const [status, setStatus] = useState<'All' | IncidentStatus>('All');
   const [type, setType] = useState<'All' | IncidentType>('All');
 
-  const [reportOpen, setReportOpen] = useState(searchParams.get('new') === '1');
+  const wantsNewReport = searchParams.get('new') === '1';
+  const [reportOpen, setReportOpen] = useState(wantsNewReport);
   const [form, setForm] = useState<ReportForm>(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -108,6 +109,13 @@ export function IncidentsPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (!wantsNewReport) return;
+    setForm({ ...EMPTY_FORM, zone: ZONE_OPTIONS[0] });
+    setFormError(null);
+    setReportOpen(true);
+  }, [wantsNewReport]);
 
   const selected = useMemo(() => incidents.find((item) => item.id === selectedId) || null, [incidents, selectedId]);
 

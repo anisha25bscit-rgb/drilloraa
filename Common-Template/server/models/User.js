@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
-import User from '../models/User.js';
 import { jsonOptions } from '../utils/serialize.js';
 import { ROLES } from '../utils/constants.js';
 

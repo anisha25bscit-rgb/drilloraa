@@ -13,6 +13,22 @@ const populateRequest = [
   { path: 'requestedBy', select: 'name email role' },
 ];
 
+function serializeRequest(request) {
+  const json = request.toJSON();
+  if (!json.resource) {
+    json.resource = {
+      id: '',
+      name: json.resourceName || 'Removed stock item',
+      category: RESOURCE_CATEGORIES.includes(json.resourceCategory) ? json.resourceCategory : 'Food',
+      unit: json.resourceUnit || 'units',
+      zone: json.resourceZone || 'Removed from inventory',
+      quantity: 0,
+      minThreshold: 0,
+    };
+  }
+  return json;
+}
+
 export const resourcesRouter = Router();
 
 resourcesRouter.get(
@@ -116,6 +132,17 @@ resourcesRouter.delete(
     if (!resource) throw new HttpError(404, 'Resource not found.');
 
     await ResourceRequest.updateMany(
+      { resource: resource._id },
+      {
+        $set: {
+          resourceName: resource.name,
+          resourceCategory: resource.category,
+          resourceUnit: resource.unit,
+          resourceZone: resource.zone,
+        },
+      }
+    );
+    await ResourceRequest.updateMany(
       { resource: resource._id, status: 'Pending' },
       { $set: { status: 'Rejected', reviewedByName: 'Stock item removed' } }
     );
@@ -149,6 +176,10 @@ resourcesRouter.post(
 
     const request = await ResourceRequest.create({
       resource: resource._id,
+      resourceName: resource.name,
+      resourceCategory: resource.category,
+      resourceUnit: resource.unit,
+      resourceZone: resource.zone,
       requestedBy: req.user._id,
       quantity,
       note: note.slice(0, 400),
@@ -164,7 +195,7 @@ resourcesRouter.post(
     });
 
     const populated = await ResourceRequest.findById(request._id).populate(populateRequest);
-    res.status(201).json({ request: populated.toJSON() });
+    res.status(201).json({ request: serializeRequest(populated) });
   })
 );
 
@@ -178,7 +209,7 @@ requestsRouter.get(
     const requests = await ResourceRequest.find(filter)
       .sort({ createdAt: -1 })
       .populate(populateRequest);
-    res.json({ requests: requests.map((request) => request.toJSON()) });
+    res.json({ requests: requests.map(serializeRequest) });
   })
 );
 
@@ -247,6 +278,6 @@ requestsRouter.patch(
     }
 
     const populated = await ResourceRequest.findById(request._id).populate(populateRequest);
-    res.json({ request: populated.toJSON() });
+    res.json({ request: serializeRequest(populated) });
   })
 );

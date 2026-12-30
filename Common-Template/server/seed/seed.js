@@ -466,6 +466,10 @@ export async function seedDatabase({ force = false } = {}) {
   const requests = await ResourceRequest.create([
     {
       resource: resources[1]._id,
+      resourceName: resources[1].name,
+      resourceCategory: resources[1].category,
+      resourceUnit: resources[1].unit,
+      resourceZone: resources[1].zone,
       requestedBy: citizen._id,
       quantity: 4,
       note: 'Family of four stranded near T Nagar — need food for two days.',
@@ -475,6 +479,10 @@ export async function seedDatabase({ force = false } = {}) {
     },
     {
       resource: resources[3]._id,
+      resourceName: resources[3].name,
+      resourceCategory: resources[3].category,
+      resourceUnit: resources[3].unit,
+      resourceZone: resources[3].zone,
       requestedBy: volunteer._id,
       quantity: 20,
       note: 'For the collection point at Velachery bus depot.',
@@ -486,6 +494,10 @@ export async function seedDatabase({ force = false } = {}) {
     },
     {
       resource: resources[4]._id,
+      resourceName: resources[4].name,
+      resourceCategory: resources[4].category,
+      resourceUnit: resources[4].unit,
+      resourceZone: resources[4].zone,
       requestedBy: citizen._id,
       quantity: 6,
       note: 'Roof repair after storm damage.',

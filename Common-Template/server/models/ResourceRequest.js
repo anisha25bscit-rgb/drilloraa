@@ -6,6 +6,10 @@ export const REQUEST_STATUSES = ['Pending', 'Approved', 'Rejected', 'Cancelled']
 const resourceRequestSchema = new mongoose.Schema(
   {
     resource: { type: mongoose.Schema.Types.ObjectId, ref: 'Resource', required: true },
+    resourceName: { type: String, default: '', trim: true, maxlength: 120 },
+    resourceCategory: { type: String, default: '', trim: true, maxlength: 40 },
+    resourceUnit: { type: String, default: '', trim: true, maxlength: 24 },
+    resourceZone: { type: String, default: '', trim: true, maxlength: 80 },
     requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     quantity: { type: Number, required: true, min: 1 },
     note: { type: String, default: '', trim: true, maxlength: 400 },
